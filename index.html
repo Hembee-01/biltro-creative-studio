@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biltro Creative Studio | Brand Identity, UI/UX &amp; Web Development</title>
+    <link rel="canonical" href="https://hembee-01.github.io/biltro-creative-studio/">
+    <meta property="og:url" content="https://hembee-01.github.io/biltro-creative-studio/">
+    <meta name="twitter:url" content="https://hembee-01.github.io/biltro-creative-studio/">
+    <meta name="description" content="Biltro Creative Studio turns ideas into digital products through brand identity, UI/UX design and full-stack web development. Explore our work and process.">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/logos/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Biltro Creative Studio">
+    <meta property="og:title" content="Biltro Creative Studio | Brand Identity, UI/UX &amp; Web Development">
+    <meta property="og:description" content="Meet the three founders behind Biltro and explore how we bring brand identity, product design and development together.">
+    <meta property="og:image" content="https://hembee-01.github.io/biltro-creative-studio/assets/images/biltro-social.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Biltro Creative Studio. Making ambitious ideas beautifully come alive. Blue collage of a team collaborating.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Biltro Creative Studio | Brand Identity, UI/UX &amp; Web Development">
+    <meta name="twitter:description" content="Meet the three founders behind Biltro and explore how we bring brand identity, product design and development together.">
+    <meta name="twitter:image" content="https://hembee-01.github.io/biltro-creative-studio/assets/images/biltro-social.png">
+    <meta name="twitter:image:alt" content="Biltro Creative Studio. Making ambitious ideas beautifully come alive. Blue collage of a team collaborating.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="motion.js" defer></script>
+  </head>
+  <body id="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="container navigation" aria-label="Primary">
+        <a class="brand" href="#home" aria-label="Biltro home">
+          <img src="assets/logos/biltro-logo.png" width="1526" height="339" alt="Biltro">
+        </a>
+        <button class="menu-toggle" type="button" hidden
+                aria-expanded="false" aria-controls="menu" aria-label="Menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="open-icon" d="M3 5h18M3 12h18M3 19h18"/>
+            <path class="close-icon" d="M5 5l14 14M19 5L5 19"/>
+          </svg>
+        </button>
+        <div class="menu" id="menu">
+          <div class="nav-links">
+            <a href="#home" aria-current="location">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#process">Services</a>
+          </div>
+          <a class="button" href="#contact">Contact Us</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="hero-label">
+              <span class="brand-dots" aria-hidden="true"></span>
+              Biltro Creative Studio
+            </p>
+            <h1 id="hero-title">
+              <span class="line-mask"><span>Making ambitious</span></span>
+              <span class="line-mask"><span>ideas beautifully</span></span>
+              <span class="line-mask"><span>come alive.</span></span>
+            </h1>
+            <p class="hero-statement">“Good ideas are just the beginning. We make them matter.”</p>
+            <div class="hero-actions">
+              <a class="button" href="#about">
+                Explore More
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 12h21m-8-8 8 8-8 8"/>
+                </svg>
+              </a>
+              <a class="hero-projects" href="#projects">View Projects</a>
+            </div>
+          </div>
+          <img class="hero-art" src="assets/images/hero-collage.png"
+               srcset="assets/images/hero-collage-720.webp 720w, assets/images/hero-collage.webp 1377w"
+               sizes="(max-width: 640px) 79.2vw, (max-width: 768px) 53vw, min(49vw, clamp(432px, 43.2vw, 720px))"
+               width="1377" height="1142" fetchpriority="high"
+               alt="Blue-toned collage of four people collaborating around laptops">
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about-intro">
+            <h2 id="about-title">About</h2>
+            <p>“Biltro brings brand identity, product design, and development together. We brainstorm ideas, research who they could help, and build the ones we want to put into the world. We share the process as we go.”</p>
+          </div>
+          <ol class="process" id="process" aria-label="Our creative process">
+            <li>Brainstorm</li>
+            <li>Research</li>
+            <li>Brand</li>
+            <li>Design</li>
+            <li>Build</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title" class="container">Projects</h2>
+        <div class="project-list container" aria-live="polite">
+          <article class="project" aria-labelledby="span-title">
+            <div class="project-visual">
+              <img src="assets/images/span-advisory.jpg" width="640" height="640"
+                   loading="lazy" alt="Span Advisory website mockup on a desktop monitor and phone">
+            </div>
+            <h3 id="span-title">Span Advisory</h3>
+            <p class="project-category">Responsive website concept</p>
+            <p class="project-description">A website for a business advisory firm that helps growing companies plan their next move. Visitors can explore its services, meet the advisors, and book an introductory call from any device.</p>
+            <button class="button" type="button" disabled>
+              View Project
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12h21m-8-8 8 8-8 8"/>
+              </svg>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="founders" id="founders" aria-labelledby="founders-title">
+        <div class="container founders-layout">
+          <div class="founders-intro">
+            <h2 id="founders-title">Meet our <em>founders</em></h2>
+            <p>The creative minds behind Biltro Creative Studio.</p>
+            <button type="button" disabled aria-label="Founder navigation unavailable">
+              <svg width="28" height="16" viewBox="0 0 28 16" fill="none"
+                   stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M1 8h25m-6-6 6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+          <article class="founder founder-ridwan" aria-labelledby="ridwan-name">
+            <img src="assets/images/founder-ridwan.webp" alt="" loading="lazy" width="1122" height="1402">
+            <h3 id="ridwan-name">Aliyu Ridwan Magaji</h3>
+            <p>Branding Specialist</p>
+          </article>
+          <article class="founder founder-mubarak" aria-labelledby="mubarak-name">
+            <img src="assets/images/founder-mubarak.webp" alt="" loading="lazy" width="1121" height="1403">
+            <h3 id="mubarak-name">Olayiwola Mubarak Bayonle</h3>
+            <p>Product Designer &amp; Frontend Developer</p>
+          </article>
+          <article class="founder founder-uthman" aria-labelledby="uthman-name">
+            <img src="assets/images/founder-uthman.webp" alt="" loading="lazy" width="941" height="1672">
+            <h3 id="uthman-name">Uthman Abdurrahman</h3>
+            <p>Full-Stack Developer</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <h2 id="contact-title">Let’s create</h2>
+          <div class="contact-layout">
+            <div class="contact-details">
+              <div>
+                <h3>Contacts</h3>
+                <p>Studio email coming soon</p>
+              </div>
+              <div>
+                <h3>Socials</h3>
+                <p>Social links coming soon</p>
+              </div>
+            </div>
+            <div>
+              <h3 id="inquiry-title">Have an idea?</h3>
+              <p>Tell us what you're building and where you need help.</p>
+              <!-- Keep native submission offline even without JavaScript. -->
+              <form class="inquiry" method="dialog" aria-labelledby="inquiry-title"
+                    aria-describedby="inquiry-status">
+                <p id="inquiry-status" role="status">Sending is unavailable. All fields are required.</p>
+                <label>
+                  <input name="name" autocomplete="name" required pattern=".*\S.*" placeholder=" ">
+                  <span>Name</span>
+                </label>
+                <label>
+                  <input name="email" type="email" autocomplete="email" required placeholder=" ">
+                  <span>Email</span>
+                </label>
+                <label>
+                  <textarea name="project" rows="4" required placeholder=" "></textarea>
+                  <span>Tell us about your project</span>
+                </label>
+                <button type="submit" class="button" aria-describedby="inquiry-status">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-columns">
+          <div class="footer-brand">
+            <img src="assets/logos/biltro-logo.png" width="1526" height="339" alt="Biltro">
+            <p>Making ambitious ideas beautifully come alive.</p>
+            <!-- Add studio social icons here once their URLs are confirmed. -->
+          </div>
+          <nav aria-labelledby="footer-explore">
+            <h2 id="footer-explore">Explore</h2>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#process">Services</a>
+            <a href="#founders">Founders</a>
+          </nav>
+          <nav aria-labelledby="footer-services">
+            <h2 id="footer-services">What We Do</h2>
+            <a href="#process">Brand Identity</a>
+            <a href="#process">Product Design</a>
+            <a href="#process">Frontend Development</a>
+            <a href="#process">Full-Stack Development</a>
+          </nav>
+          <div class="footer-connect">
+            <h2>Let's Connect</h2>
+            <p>Have an ambitious idea? Let's bring it to life.</p>
+            <a class="button" href="#contact">Get in Touch <span aria-hidden="true">↗</span></a>
+            <!-- Add the verified studio email below the call to action. -->
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <small>© <span id="copyright-year">2026</span> Biltro Creative Studio. All rights reserved.</small>
+          <a href="#home" class="back-to-top">Back to Top
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 21V3m-8 8 8-8 8 8"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
