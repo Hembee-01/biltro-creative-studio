@@ -590,7 +590,10 @@ button, input, textarea, select {
 }
 
 @media (max-width: 44rem) {
+  .projects { text-align: center; }
   .project:not([hidden]) { grid-template-columns: 1fr; }
+  .project-visual, .project-description, .project .button { justify-self: center; }
+
   .project-visual {
     grid-row: auto;
     width: min(55%, 18rem);
