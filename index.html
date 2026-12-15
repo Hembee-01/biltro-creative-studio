@@ -4,16 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Biltro Creative Studio | Brand Identity, UI/UX &amp; Web Development</title>
-    <link rel="canonical" href="https://hembee-01.github.io/biltro-creative-studio/">
-    <meta property="og:url" content="https://hembee-01.github.io/biltro-creative-studio/">
-    <meta name="twitter:url" content="https://hembee-01.github.io/biltro-creative-studio/">
     <meta name="description" content="Biltro Creative Studio turns ideas into digital products through brand identity, UI/UX design and full-stack web development. Explore our work and process.">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/logos/favicon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Biltro Creative Studio">
     <meta property="og:title" content="Biltro Creative Studio | Brand Identity, UI/UX &amp; Web Development">
     <meta property="og:description" content="Meet the three founders behind Biltro and explore how we bring brand identity, product design and development together.">
-    <meta property="og:image" content="https://hembee-01.github.io/biltro-creative-studio/assets/images/biltro-social.png">
+    <meta property="og:image" content="assets/images/biltro-social.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Biltro Creative Studio | Brand Identity, UI/UX &amp; Web Development">
     <meta name="twitter:description" content="Meet the three founders behind Biltro and explore how we bring brand identity, product design and development together.">
-    <meta name="twitter:image" content="https://hembee-01.github.io/biltro-creative-studio/assets/images/biltro-social.png">
+    <meta name="twitter:image" content="assets/images/biltro-social.png">
     <meta name="twitter:image:alt" content="Biltro Creative Studio. Making ambitious ideas beautifully come alive. Blue collage of a team collaborating.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -80,11 +77,31 @@
               <a class="hero-projects" href="#projects">View Projects</a>
             </div>
           </div>
-          <img class="hero-art" src="assets/images/hero-collage.png"
-               srcset="assets/images/hero-collage-720.webp 720w, assets/images/hero-collage.webp 1377w"
-               sizes="(max-width: 640px) 79.2vw, (max-width: 768px) 53vw, min(49vw, clamp(432px, 43.2vw, 720px))"
-               width="1377" height="1142" fetchpriority="high"
-               alt="Blue-toned collage of four people collaborating around laptops">
+          <div class="hero-visual">
+            <img src="assets/images/hero-creator-1024.webp"
+                 srcset="assets/images/hero-creator-480.webp 480w, assets/images/hero-creator-1024.webp 1024w"
+                 sizes="(max-width: 640px) min(50.3vw, 216px), clamp(197px, 25.76vw, 422px)"
+                 width="1024" height="1536" fetchpriority="high"
+                 alt="A smiling man in a blue hoodie and glasses holding an open silver laptop">
+            <div class="hero-orbit">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="50" fill="none" stroke="currentColor"
+                        stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <ol aria-label="Biltro creative process">
+                <li>Brainstorm</li>
+                <li>Research</li>
+                <li>Brand</li>
+                <li>Design</li>
+                <li>Build</li>
+              </ol>
+            </div>
+            <label class="orbit-control">
+              <input type="checkbox" aria-label="Pause process animation">
+              <span class="pause-label" aria-hidden="true">Pause animation</span>
+              <span class="resume-label" aria-hidden="true">Resume animation</span>
+            </label>
+          </div>
         </div>
       </section>
 

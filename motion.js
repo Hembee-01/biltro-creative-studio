@@ -30,12 +30,6 @@ if (window.gsap && window.ScrollTrigger) {
       .from(".line-mask > span", {
         yPercent: 104, duration: 0.8, stagger: 0.085, ease: "power4.out"
       }, 0.09)
-      .fromTo(".hero-art", {
-        opacity: 0, clipPath: "inset(0% 0% 100% 0%)", scale: 0.965
-      }, {
-        opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1,
-        duration: 1, ease: "power3.inOut"
-      }, 0.08)
       .from(".hero-statement", rise, 0.39)
       .from(".hero-actions a", { ...rise, y: 10, stagger: 0.075 }, 0.51);
 

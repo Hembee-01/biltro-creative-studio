@@ -281,10 +281,11 @@ button, input, textarea, select {
 }
 
 .hero-layout {
+  --hero-padding: clamp(3rem, 6.25vw, 6.5rem);
   display: grid;
   grid-template-columns: 56% 44%;
   align-items: center;
-  padding-block: clamp(3rem, 6.25vw, 6.5rem);
+  padding-block: var(--hero-padding);
 }
 
 .hero-copy {
@@ -366,15 +367,8 @@ button, input, textarea, select {
   text-decoration-thickness: 0.15em;
 }
 
-.hero-art {
-  width: clamp(27rem, 43.2vw, 45rem);
-  max-width: 49vw;
-  justify-self: center;
-}
-
 @media (max-width: 48rem) {
   .hero-layout { grid-template-columns: 51% 49%; }
-  .hero-art { width: 53vw; max-width: none; margin-left: 3vw; }
   .hero h1 { font-size: 3.45vw; }
   .hero-statement { max-width: 90%; }
   .hero-actions { column-gap: var(--space-4); }
@@ -382,17 +376,150 @@ button, input, textarea, select {
 
 @media (max-width: 40rem) {
   .hero-layout {
+    --hero-padding: var(--space-6);
     grid-template-columns: 100%;
     gap: var(--space-6);
-    padding-block: var(--space-7) var(--space-6);
+    padding-block: var(--space-7) var(--hero-padding);
   }
 
   .hero::before { width: 100%; height: 40%; }
   .hero::after { inset: 55% 0 0; }
   .hero h1 { font-size: clamp(1.4rem, 7vw, 2.5rem); }
   .hero-actions .button { padding-inline: 1em; }
-  .hero-art { width: 79.2vw; margin-left: 0; }
   .hero-statement { max-width: 95%; }
+}
+
+/* The face sits 44% across and 13% down the transparent portrait. */
+.hero-visual {
+  --visual-margin: max(-3vw, -3rem);
+  display: grid;
+  align-self: end;
+  position: relative;
+  top: calc(var(--hero-padding) + var(--visual-margin));
+  isolation: isolate;
+  height: clamp(20rem, 42vw, 43rem);
+  margin-block: var(--visual-margin);
+  color: var(--color-heading);
+}
+
+.hero-visual > img {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  translate: -44% 0;
+  height: 92%;
+  width: auto;
+}
+
+.hero-orbit {
+  position: absolute;
+  top: -10%;
+  justify-self: center;
+  height: 62%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.hero-orbit > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0.32;
+}
+
+/* Only the labels cross in front of the stationary photograph. */
+.hero-orbit ol {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hero-orbit li {
+  --angle: calc(var(--step, 0) * 72deg);
+  position: absolute;
+  left: calc(50% + 50% * sin(var(--angle)));
+  top: calc(50% - 50% * cos(var(--angle)));
+  translate: -50% -50%;
+  background: var(--color-white);
+  border: 1px solid rgb(64 64 255 / 30%);
+  border-radius: var(--radius-pill);
+  padding: 0.4em 0.85em;
+  font-size: clamp(0.75rem, 1.32vw, 1rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hero-orbit li:nth-child(2) { --step: 1; }
+.hero-orbit li:nth-child(3) { --step: 2; }
+.hero-orbit li:nth-child(4) { --step: 3; }
+.hero-orbit li:nth-child(5) { --step: 4; }
+
+.hero-visual .orbit-control { display: none; }
+
+@media (40rem < width <= 56rem), (width >= 100rem) {
+  .hero-visual { left: min(2.5vw, 2rem); }
+}
+
+@media (max-width: 40rem) {
+  .hero-visual {
+    --visual-margin: 0px;
+    height: min(82vw, 22rem);
+    margin-block: var(--space-3) 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-orbit-turn {
+    from { transform: rotate(0turn); }
+    to { transform: rotate(1turn); }
+  }
+
+  .hero-orbit ol, .hero-orbit li {
+    animation: hero-orbit-turn 40s linear infinite;
+  }
+
+  .hero-orbit li { animation-direction: reverse; }
+
+  .hero-visual:has(input:checked) .hero-orbit :is(ol, li) {
+    animation-play-state: paused;
+  }
+
+  .hero-visual .orbit-control {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    z-index: 3;
+    bottom: var(--space-3);
+    right: 0;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .orbit-control input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .orbit-control:has(:focus-visible) {
+    opacity: 1;
+    pointer-events: auto;
+    background: var(--color-white);
+    outline: 2px solid currentColor;
+  }
+  .orbit-control input:checked ~ .pause-label,
+  .orbit-control input:not(:checked) ~ .resume-label { display: none; }
 }
 
 /* About and creative process */
