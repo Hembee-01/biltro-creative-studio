@@ -398,7 +398,7 @@ button, input, textarea, select {
   position: relative;
   top: calc(var(--hero-padding) + var(--visual-margin));
   isolation: isolate;
-  /* Reserve headroom above the larger portrait for the unchanged orbit. */
+  /* Reserve headroom above the portrait for the orbit. */
   height: calc(var(--portrait-height) * 1.12);
   margin-block: var(--visual-margin);
   color: var(--color-heading);
@@ -418,7 +418,7 @@ button, input, textarea, select {
   position: absolute;
   top: calc(var(--portrait-height) * -0.1);
   justify-self: center;
-  height: calc(var(--portrait-height) * 0.62);
+  height: calc(var(--portrait-height) * 0.744);
   aspect-ratio: 1;
   pointer-events: none;
 }
@@ -460,6 +460,10 @@ button, input, textarea, select {
 .hero-orbit li:nth-child(3) { --step: 2; }
 .hero-orbit li:nth-child(4) { --step: 3; }
 .hero-orbit li:nth-child(5) { --step: 4; }
+
+@media (max-width: 44rem) {
+  .hero-orbit li { padding-inline: 0.4em; }
+}
 
 .hero-visual .orbit-control { display: none; }
 
