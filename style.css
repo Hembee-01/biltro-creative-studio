@@ -391,13 +391,15 @@ button, input, textarea, select {
 
 /* The face sits 44% across and 13% down the transparent portrait. */
 .hero-visual {
+  --portrait-height: clamp(20rem, 42vw, 43rem);
   --visual-margin: max(-3vw, -3rem);
   display: grid;
   align-self: end;
   position: relative;
   top: calc(var(--hero-padding) + var(--visual-margin));
   isolation: isolate;
-  height: clamp(20rem, 42vw, 43rem);
+  /* Reserve headroom above the larger portrait for the unchanged orbit. */
+  height: calc(var(--portrait-height) * 1.12);
   margin-block: var(--visual-margin);
   color: var(--color-heading);
 }
@@ -408,15 +410,15 @@ button, input, textarea, select {
   bottom: 0;
   left: 50%;
   translate: -44% 0;
-  height: 92%;
+  height: calc(var(--portrait-height) * 1.058);
   width: auto;
 }
 
 .hero-orbit {
   position: absolute;
-  top: -10%;
+  top: calc(var(--portrait-height) * -0.1);
   justify-self: center;
-  height: 62%;
+  height: calc(var(--portrait-height) * 0.62);
   aspect-ratio: 1;
   pointer-events: none;
 }
@@ -468,7 +470,7 @@ button, input, textarea, select {
 @media (max-width: 40rem) {
   .hero-visual {
     --visual-margin: 0px;
-    height: min(82vw, 22rem);
+    --portrait-height: min(82vw, 22rem);
     margin-block: var(--space-3) 0;
   }
 }
