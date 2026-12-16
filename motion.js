@@ -35,7 +35,7 @@ if (window.gsap && window.ScrollTrigger) {
 
     sequence(".about-intro")
       .from(".about h2", rise)
-      .from(".about p", { ...rise, y: 12 }, 0.11);
+      .from(".about-intro p", { ...rise, y: 12 }, 0.11);
 
     // Separate triggers keep wrapped rows from finishing below the fold.
     function cards(selector, columns, step, from) {
@@ -45,8 +45,13 @@ if (window.gsap && window.ScrollTrigger) {
     }
 
     const narrow = window.matchMedia("(max-width: 44rem)").matches;
-    cards(".process li", narrow ? 2 : 5, 0.075, {
-      opacity: 0, y: 19, rotation: -3, ease: "power3.out"
+    const processColumns = window.innerWidth <= 610 ? 1 : window.innerWidth <= 960 ? 3 : 5;
+    document.querySelectorAll(".process .card").forEach((card, index) => {
+      const delay = (index % processColumns) * 0.095;
+      sequence(card)
+        .from(card, { opacity: 0, y: 22, duration: 0.49, ease: "power1.out" }, delay)
+        .call(() => card.classList.add("lit"), null, delay + 0.25)
+        .call(() => card.classList.remove("lit"), null, delay + 0.82);
     });
 
     sequence(".projects")

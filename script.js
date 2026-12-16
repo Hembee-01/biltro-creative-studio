@@ -1,10 +1,73 @@
 "use strict";
 
+function setupProcess() {
+  const cards = [...document.querySelectorAll(".process .card")];
+  const dialog = document.querySelector(".about dialog");
+  const dismiss = dialog.querySelector("header button");
+  const back = dialog.querySelector(".stage-back");
+  const next = dialog.querySelector(".stage-next");
+  const detail = dialog.querySelector(".stage-detail");
+  let current = 0;
+  let opener;
+
+  function show(index) {
+    if (dialog.classList.contains("closing")) return;
+    current = index;
+    const card = cards[index];
+    const following = cards[index + 1];
+    dialog.querySelector(".stage-count").textContent =
+      "HOW WE WORK / " + card.querySelector(".num").textContent + " OF 05";
+    detail.querySelector("h3").textContent = card.querySelector("b").textContent;
+    detail.querySelector(".stage-what").textContent = card.dataset.what;
+    detail.querySelector(".stage-why").textContent = card.dataset.why;
+    next.textContent = following ? following.querySelector("b").textContent + " →" : "Done ✓";
+    back.disabled = index === 0;
+    cards.forEach(item => item.setAttribute("aria-expanded", String(item === card)));
+    dialog.scrollTop = 0;
+    if (!dialog.open) {
+      dialog.showModal();
+    } else {
+      dismiss.focus();
+      if (!reducedMotion.matches) {
+        detail.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], 220);
+      }
+    }
+  }
+
+  async function hide() {
+    if (dialog.classList.contains("closing")) return;
+    dialog.classList.add("closing");
+    await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
+    dialog.close();
+    dialog.classList.remove("closing");
+    cards[current].setAttribute("aria-expanded", "false");
+    opener.focus({ preventScroll: true });
+  }
+
+  cards.forEach((card, index) => card.addEventListener("click", () => {
+    opener = card;
+    show(index);
+  }));
+  next.addEventListener("click", () => current === cards.length - 1 ? hide() : show(current + 1));
+  back.addEventListener("click", () => show(current - 1));
+  dismiss.addEventListener("click", hide);
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    hide();
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) hide();
+  });
+}
+
 const navigation = document.querySelector(".navigation");
 const toggle = navigation.querySelector(".menu-toggle");
 const compact = window.matchMedia("(max-width: 56rem)");
 const menu = document.querySelector("#menu");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+setupProcess();
 
 function setMenuOpen(open) {
   toggle.setAttribute("aria-expanded", String(open));

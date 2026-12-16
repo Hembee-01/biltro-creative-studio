@@ -106,19 +106,70 @@
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
-        <div class="container">
+        <div class="about-inner">
           <div class="about-intro">
-            <h2 id="about-title">About</h2>
-            <p>“Biltro brings brand identity, product design, and development together. We brainstorm ideas, research who they could help, and build the ones we want to put into the world. We share the process as we go.”</p>
+            <small>ABOUT BILTRO</small>
+            <h2 id="about-title">One team. <span>One shared vision.</span></h2>
+            <p>We bring branding, product design and development together to build digital products. We share the sketches, decisions and lessons behind each one.</p>
           </div>
-          <ol class="process" id="process" aria-label="Our creative process">
-            <li>Brainstorm</li>
-            <li>Research</li>
-            <li>Brand</li>
-            <li>Design</li>
-            <li>Build</li>
-          </ol>
+          <h3 id="process">How we work</h3>
+          <div class="process">
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We share ideas, sketch possible solutions and choose a problem to explore." data-why="Comparing ideas early helps us decide what’s worth building.">
+              <span class="num">01</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9z M10 21h4 M12 18v-6l-2-2m2 2 2-2"/></svg>
+              <b>Brainstorm</b>
+              <span class="desc">Find a problem worth solving.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We talk to people and watch how they tackle the problem today." data-why="Seeing where they get stuck helps us decide what to fix first.">
+              <span class="num">02</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg>
+              <b>Research</b>
+              <span class="desc">Learn who faces it and why.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We shape the product’s identity through its name, colours, typography and voice." data-why="A consistent identity helps people recognise the product wherever they see it.">
+              <span class="num">03</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l5 8H7z M2 14h8v8H2z M22 18a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>
+              <b>Brand</b>
+              <span class="desc">Give the idea a name and identity.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We map each step, create screens and test a clickable prototype with people." data-why="We can spot confusing steps and simplify them before writing code.">
+              <span class="num">04</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 14l5 5h8l5-5z M12 2v9 M14 13a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M8 19v3h8v-3"/></svg>
+              <b>Design</b>
+              <span class="desc">Shape how it looks and feels.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We turn the designs into working software, test it across devices and launch it." data-why="Testing helps us catch problems before launch. Feedback guides what we improve next.">
+              <span class="num">05</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M15 3L9 21"/></svg>
+              <b>Build</b>
+              <span class="desc">Write the code, test and launch.</span>
+            </button>
+          </div>
         </div>
+        <dialog aria-labelledby="stage-title">
+          <article>
+            <header>
+              <span class="stage-count"></span>
+              <button type="button" autofocus aria-label="Close">×</button>
+            </header>
+            <div class="stage-detail" aria-live="polite">
+              <h3 id="stage-title"></h3>
+              <h4>What we do</h4>
+              <p class="stage-what"></p>
+              <h4>Why it matters</h4>
+              <p class="stage-why"></p>
+            </div>
+            <footer>
+              <button type="button" class="stage-back">← Back</button>
+              <button type="button" class="stage-next"></button>
+            </footer>
+          </article>
+        </dialog>
       </section>
 
       <section class="projects" id="projects" aria-labelledby="projects-title">
