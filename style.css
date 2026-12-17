@@ -39,6 +39,8 @@
   --space-10: 8rem;
   --gutter: clamp(1.25rem, 6.9vw, 7rem);
   --content-width: 75rem;
+  --header-height: 4.375rem;
+  scroll-padding-top: var(--header-height);
   --section-space: clamp(2.75rem, 5vw, 4.5rem);
   --section-title: clamp(1.625rem, 2.4vw, 2.125rem);
   --body-size: clamp(0.9375rem, 1.15vw, 1rem);
@@ -53,7 +55,12 @@
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
+  padding-top: var(--header-height);
   margin: 0;
   background: var(--color-navy);
   color: var(--color-text);
@@ -122,8 +129,9 @@ button, input, textarea, select {
 
 /* Header */
 .site-header {
-  position: relative;
-  z-index: 4;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
   background: var(--color-navy);
 }
 
@@ -135,7 +143,7 @@ button, input, textarea, select {
 }
 
 .navigation {
-  min-height: 4.375rem;
+  min-height: var(--header-height);
   padding-block: var(--space-3);
   font-size: clamp(0.875rem, 1.15vw, 1rem);
   font-weight: 600;
@@ -185,16 +193,48 @@ button, input, textarea, select {
 }
 
 .menu .button {
-  padding: 0.7em 1.4em;
-  font-size: 0.875rem;
+  position: relative;
+  min-width: 6.75rem;
+  min-height: 1.625rem;
+  margin-block: 0.5625rem;
+  padding: 0.3125rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Extend the hit area above and below the visible pill. */
+.menu .button::before {
+  content: "";
+  position: absolute;
+  inset: -0.5625rem 0;
+}
+
+@media (width > 56rem) {
+  .menu .button {
+    margin-inline-start: clamp(2.0625rem, 2.4vw, 2.125rem);
+  }
 }
 
 /* With scripts disabled, the links remain expanded. */
 @media (max-width: 56rem) {
+  :root { --header-height: 4rem; }
+
+  /* Keep the expanded fallback links in one scrollable row without JS. */
+  @media (scripting: none) {
+    :root { --header-height: 6.5rem; }
+    .navigation .menu, .navigation .nav-links {
+      flex-direction: row;
+      white-space: nowrap;
+    }
+    .navigation .menu {
+      overflow-x: auto;
+      height: 2.75rem;
+      padding-block: 0;
+    }
+  }
+
   .navigation {
     flex-wrap: wrap;
     justify-content: space-between;
-    min-height: 4rem;
     padding-block: var(--space-2);
   }
 
@@ -222,7 +262,7 @@ button, input, textarea, select {
     inset: 100% 0 auto;
     background: var(--color-surface);
     box-shadow: 0 20px 24px rgb(0 0 0 / 28%);
-    max-height: calc(100dvh - 4rem);
+    max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
     padding-bottom: var(--space-6);
   }
@@ -884,12 +924,14 @@ html:has(.about dialog[open]) {
 html:has(.projects dialog[open]) { overflow: hidden; }
 
 .projects {
+  /* Use the space below the fixed header before extending the section. */
+  --project-spacing: clamp(0px, 12.5svh - 76px, 20px);
   min-height: calc(100svh - var(--header-height, 70px));
   color: var(--color-white);
   grid-template-columns: minmax(0,1fr);
   display: grid;
   align-items: center;
-  padding: clamp(8px,2vh,24px) 0;
+  padding: calc(clamp(8px, 2vh, 24px) + var(--project-spacing)) 0;
   background: radial-gradient(ellipse at 50% 15%,#112658,transparent 61%);
   .projects-inner {
     width: min(91vw,1320px);
@@ -958,7 +1000,7 @@ html:has(.projects dialog[open]) { overflow: hidden; }
   figure {
     margin: 0;
     overflow: hidden;
-    height: clamp(76px,min(16vw,25svh),228px);
+    height: calc(clamp(76px, min(16vw, 25svh), 228px) + 3 * var(--project-spacing));
   }
   img {
     display: block;
@@ -1098,14 +1140,20 @@ html:has(.projects dialog[open]) { overflow: hidden; }
     font-size: 14px;
   }
   @media(max-width:899px) {
+    & {
+      --project-spacing: clamp(0px, 7.5svh - 45.6px, 12px);
+    }
     .rail {
       --n: 2;
     }
     figure {
-      height: min(30svh,31vw);
+      height: calc(min(30svh, 31vw) + 3 * var(--project-spacing));
     }
   }
   @media(max-width:560px) {
+    & {
+      --project-spacing: 0px;
+    }
     .rail {
       --n: 1;
     }
@@ -1257,11 +1305,11 @@ html:has(.projects dialog[open]) { overflow: hidden; }
 }
 
 .founders-layout {
-  width: min(93%, 1320px, max(680px, 145svh));
+  width: calc(100% - 200px);
   margin: auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 24px);
+  gap: 40px;
 }
 
 .founder {
@@ -1357,20 +1405,25 @@ html:has(.projects dialog[open]) { overflow: hidden; }
 
 .founder-links {
   display: flex;
-  flex-wrap: wrap;
+  gap: 16px;
+  height: 38px;
+  align-items: center;
 }
 
-.founder-links a {
+.founder-links > * {
   display: grid;
   place-items: center;
-  width: min(38px, 17cqw);
-  height: 38px;
   color: white;
-  pointer-events: auto;
   position: relative;
 }
 
-.founder-links a:hover { color: var(--color-link); }
+.founder-links a::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.founder-links a:is(:hover, :focus-visible) { color: var(--color-link); }
 
 @media (hover: hover) and (pointer: fine) {
   .founder:hover {
@@ -1381,13 +1434,16 @@ html:has(.projects dialog[open]) { overflow: hidden; }
   @media (prefers-reduced-motion: no-preference) {
     .founder:hover img { scale: 1.03; }
   }
-  .founder-caption .founder-links:not(:empty) {
+}
+
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .founder-caption .founder-links {
     height: 0;
     opacity: 0;
     overflow: clip;
     overflow-clip-margin: 3px;
   }
-  .founder:is(:hover, :has(:focus-visible)) .founder-links:not(:empty) {
+  .founder:is(:hover, :has(:focus-visible)) .founder-links {
     height: 38px;
     opacity: 1;
   }
@@ -1398,12 +1454,17 @@ html:has(.projects dialog[open]) { overflow: hidden; }
   .founder img { transition: scale .35s ease; }
   .founder button::after { transition: opacity .35s; }
   .founder-links { transition: opacity .35s, height .35s; }
+  .founder-links a { transition: color .3s; }
 }
 
-@media (max-width: 56rem) {
+@media (width < 1024px) {
+  .founders-layout { width: 92%; gap: 2vw; }
+}
+
+@container (width < 280px) {
   .founder h3 { min-height: 2.28em; }
   .founder p { min-height: 2.7em; }
-  .founder .portrait::after { background: linear-gradient(transparent 42%, #020b1ef5 74%); }
+  .founder .portrait::after { background: linear-gradient(transparent 36%, #020b1ed9 54%, #020b1e 78%); }
 }
 
 @media (max-width: 44rem) {

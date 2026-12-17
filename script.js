@@ -116,11 +116,11 @@ function syncCurrentLink() {
 window.addEventListener("hashchange", syncCurrentLink);
 syncCurrentLink();
 
-// Add verified https URLs here. Empty entries are omitted from cards and profiles.
+// Empty entries display the platform icon without a link.
 const founderLinks = {
-  ridwan: { LinkedIn: "", Instagram: "", Behance: "", GitHub: "", Portfolio: "" },
-  mubarak: { LinkedIn: "", Instagram: "", Behance: "", GitHub: "", Portfolio: "" },
-  uthman: { LinkedIn: "", Instagram: "", Behance: "", GitHub: "", Portfolio: "" }
+  ridwan: { LinkedIn: "", Behance: "", Instagram: "" },
+  mubarak: { LinkedIn: "", GitHub: "", Portfolio: "" },
+  uthman: { LinkedIn: "", GitHub: "", Portfolio: "" }
 };
 
 function setupFounders() {
@@ -142,11 +142,16 @@ function setupFounders() {
     const button = card.querySelector("button");
     const links = card.querySelector(".founder-links");
     for (const [platform, address] of Object.entries(founderLinks[id])) {
-      if (!URL.canParse(address) || new URL(address).protocol !== "https:") continue;
-      const link = document.createElement("a");
-      link.href = address;
-      link.setAttribute("aria-label", button.textContent + " on " + platform);
-      link.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[platform] + '</svg>';
+      const available = URL.canParse(address) && new URL(address).protocol === "https:";
+      const link = document.createElement(available ? "a" : "span");
+      if (available) {
+        link.href = address;
+        link.setAttribute("aria-label", button.textContent + " on " + platform);
+      } else {
+        link.setAttribute("role", "img");
+        link.setAttribute("aria-label", platform + " unavailable");
+      }
+      link.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[platform] + '</svg>';
       links.append(link);
     }
 

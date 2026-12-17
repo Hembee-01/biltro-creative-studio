@@ -26,33 +26,33 @@ svg{display:block;width:108%;margin:8px 0 0 -7%;overflow:visible;max-height:32sv
 @keyframes drift{50%{transform:translateY(-7px)}}
 @keyframes dash{to{stroke-dashoffset:-40}}
 @keyframes launch{0%{transform:translate(0,0)}15%{transform:translate(-10px,5px)}49%{transform:translate(164px,-92px);opacity:0}50%{transform:translate(-110px,60px);opacity:0}100%{transform:translate(0,0);opacity:1}}
-form{background:linear-gradient(137deg,#0e1833ed,#070d20f5);border:1px solid #49669f;border-radius:24px;padding:clamp(22px,2.8vw,42px);display:grid;gap:clamp(15px,2.4vh,25px);box-shadow:0 15px 55px #01031238;min-width:0}
-h3{font-size:clamp(22px,2.27vw,34px);line-height:1.18;letter-spacing:-.035em}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label,legend{display:block;font-weight:700;font-size:14px}
+form{background:linear-gradient(137deg,#0e1833ed,#070d20f5);border:1px solid #49669f;border-radius:24px;padding:clamp(22px,2.8vw,42px);display:grid;gap:clamp(21px,3vh,30px);box-shadow:0 15px 55px #01031238;min-width:0}
+h3{font-size:clamp(20px,1.87vw,28px);color:#fff;line-height:1.18;letter-spacing:-.035em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label,legend{display:block;font:600 13px/1.5 system-ui,sans-serif;color:#e1e5ee}
 label,fieldset{min-width:0}
-input:not([type=checkbox]),textarea{display:block;background:#060c1e80;width:100%;margin-top:7px;border-radius:10px;border:1px solid #506596;color:#fafaff;font:400 15px/1.4 Montserrat,Arial;padding:12px 14px;transition:.2s}
-textarea{resize:vertical;height:clamp(88px,12vh,132px);min-height:78px}
-::placeholder{color:#9daac9}
+input:not([type=checkbox]),textarea{display:block;background:#060c1e80;width:100%;margin-top:9px;border-radius:10px;border:1px solid #425577;color:#e1e5ee;font:400 14px/1.4 Montserrat,Arial;padding:10px 13px;transition:.2s}
+textarea{resize:vertical;height:clamp(82px,11vh,118px);min-height:78px}
+::placeholder{color:#b3bdd0;font-size:14px}
 input:focus,textarea:focus{outline:0;border-color:#88aaff;box-shadow:0 0 0 3px #4783ff40}
-fieldset,legend{border:0;padding:0;margin:0}legend span{color:#acb9d8;font-weight:400;font-size:13px}
-.options{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+fieldset,legend{border:0;padding:0;margin:0}legend span{color:#bfc9dc;font-weight:400;font-size:12px}
+.options{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:12px}
 .choice{position:relative;cursor:pointer}.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.choice span{display:flex;align-items:center;justify-content:center;border-radius:50px;border:1px solid #667ba6;min-height:36px;padding:6px clamp(11px,1vw,16px);font-size:13px;font-weight:400;transition:.22s}
+.choice span{display:flex;align-items:center;justify-content:center;border-radius:50px;border:1px solid #475a7b;min-height:32px;padding:5px 11px;font:400 12px/1.45 Montserrat,Arial,sans-serif;color:#dce2ef;transition:.22s}
 .choice:hover span{border-color:#b6caff}
 .choice input:checked+span{background:linear-gradient(120deg,#244ecd,#123789);border-color:#57c6ff;box-shadow:0 0 14px #2857ff3b}
 .choice input:checked+span:after{content:'✓';margin-left:7px}
 .choice input:focus-visible+span,button:focus-visible{outline:2px solid #ffb450;outline-offset:3px}
-button{border:0;border-radius:40px;background:#ff901a;color:#060b17;font:700 15px Montserrat,Arial;min-height:46px;padding:12px 22px;cursor:pointer;transition:.2s;white-space:nowrap}
+button{border:0;border-radius:40px;background:#ff901a;color:#060b17;font:600 13px system-ui,sans-serif;min-height:40px;padding:9px 18px;cursor:pointer;transition:.2s;white-space:nowrap}
 button:enabled:hover{background:#ffab42;transform:translateY(-2px)}
 button:disabled{opacity:.62;cursor:default}
 .actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
-.status{flex:1 1 135px;font-size:12px;color:#b9c8ec}
+.status:empty{display:none}.status{flex:1 1 135px;font-size:12px;color:#b9c8ec}
 .status[data-state=error]{color:#ffb3a5}.status[data-state=ok]{color:#99efd0}
 @media(max-width:1050px){.wrap{width:92vw;grid-template-columns:40% 57%;gap:3%}h2{font-size:3.9vw}.choice span{font-size:12px}}
-@media(max-width:800px){section{padding:36px 0}.wrap{width:min(90vw,590px);display:block}.intro{text-align:center}.intro p{margin:auto}small{justify-content:center}small:after{content:'';width:44px;height:2px;background:currentColor}h2{font-size:clamp(34px,7vw,44px);margin:16px 0}svg{width:210px;margin:6px auto 14px}form{padding:22px;gap:18px}.choice span{min-height:40px}input:not([type=checkbox]),textarea{font-size:16px}}
-@media(max-width:520px){.row{grid-template-columns:1fr}button{width:100%}.status{text-align:center}.options{gap:7px}form{padding:18px}.choice span{padding:6px 10px}}
-@media(max-height:690px) and (min-width:801px){form{padding:18px 22px;gap:12px}section{padding:14px 0}.options{margin-top:6px;gap:6px}textarea{height:78px}}
+@media(max-width:800px){section{padding:36px 0}.wrap{width:min(90vw,590px);display:block}.intro{text-align:center}.intro p{margin:auto}small{justify-content:center}small:after{content:'';width:44px;height:2px;background:currentColor}h2{font-size:clamp(34px,7vw,44px);margin:16px 0}svg{width:210px;margin:6px auto 14px}form{padding:22px;gap:23px}.choice span{min-height:40px}input:not([type=checkbox]),textarea{font-size:16px}}
+@media(max-width:520px){.row{grid-template-columns:1fr}button{min-height:42px}.status{text-align:center}.options{gap:11px}form{padding:18px}.choice span{padding:6px 10px}}
+@media(max-height:690px) and (min-width:801px){form{padding:18px 22px;gap:17px}section{padding:14px 0}.options{margin-top:8px;gap:10px}textarea{height:78px}}
 @media(prefers-reduced-motion:reduce){*,#paper,.trail,.fly{animation:none!important;transition:none!important}}
 </style>
 <section aria-labelledby="title"><div class="wrap">
@@ -99,7 +99,7 @@ const boxes=choices.map((text,index)=>{
  return input;
 });
 function notify(text,state=''){status.textContent=text;status.dataset.state=state}
-if(demo)notify('Demo mode. No messages will be sent.');
+
 if(!demo&&!endpoint){button.disabled=true;notify('Message delivery is currently unavailable.')}
 for(const field of [form.elements.namedItem('name'),$('textarea')]){
  field.oninput=()=>field.setCustomValidity(field.value && !field.value.trim()?'Please enter more than spaces.':'');
@@ -118,7 +118,7 @@ form.addEventListener('submit',async event=>{
   if(demo){
    notify('Previewing…');
    await new Promise(resolve=>setTimeout(resolve,450));
-   notify('Preview complete. No message was sent.','ok');
+   notify('Form checked. Delivery isn’t connected.');
   }else{
    const url=new URL(endpoint,document.baseURI);
    if(url.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(url.hostname))throw Error();

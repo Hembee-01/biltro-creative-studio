@@ -32,11 +32,7 @@ if (!base.pathname.endsWith("/")) base.pathname += "/";
 const page = base.href.replaceAll("&", "&amp;");
 const html = readFileSync("index.html", "utf8")
   .replace('<biltro-contact id="contact" demo>', '<biltro-contact id="contact">')
-  .replace("</title>", () => `</title>
-    <link rel="canonical" href="${page}">
-    <meta property="og:url" content="${page}">
-    <meta name="twitter:url" content="${page}">`)
-  .replaceAll('content="assets/images/biltro-social.png"', () => `content="${page}assets/images/biltro-social.png"`);
+  .replaceAll(productionURL, () => page);
 
 for (const file of files) {
   mkdirSync(dirname("dist/" + file), { recursive: true });
