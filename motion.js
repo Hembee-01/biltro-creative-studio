@@ -54,12 +54,7 @@ if (window.gsap && window.ScrollTrigger) {
         .call(() => card.classList.remove("lit"), null, delay + 0.82);
     });
 
-    sequence(".projects")
-      .from(".projects h2", rise)
-      .fromTo(".project-visual", { clipPath: "inset(0% 100% 0% 0%)" }, {
-        clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "power3.inOut"
-      }, 0.04)
-      .from(".project > :not(.project-visual)", { ...rise, stagger: 0.075 }, 0.19);
+    sequence(".projects").from(".projects header", rise);
 
     sequence(".founders-intro")
       .from(".founders-intro > *", { ...rise, stagger: 0.07 });
@@ -90,13 +85,6 @@ if (window.gsap && window.ScrollTrigger) {
   });
 
   media.add(motion + " and (min-width: 56.01rem) and (hover: hover) and (pointer: fine)", () => {
-    gsap.fromTo(".project-visual img", { yPercent: -1.5, scale: 1.04 }, {
-      yPercent: 1.5, ease: "none",
-      scrollTrigger: {
-        trigger: ".project-visual", start: "top bottom", end: "bottom top", scrub: 0.4
-      }
-    });
-
     const hero = document.querySelector(".hero");
     const properties = ["--dots-x", "--dots-y", "--mesh-x", "--mesh-y"];
     const setters = properties.map((property) => {

@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const files = [
-  "style.css", "script.js", "motion.js",
+  "style.css", "script.js", "motion.js", "projects.js",
   "assets/fonts/Montserrat-LICENSE.txt",
   "assets/fonts/montserrat-latin-wght-normal.woff2",
   "assets/fonts/montserrat-latin-wght-italic.woff2",
@@ -11,7 +11,11 @@ const files = [
   "assets/images/biltro-social.png",
   "assets/images/hero-creator-480.webp", "assets/images/hero-creator-1024.webp",
   "assets/images/network-background.jpg", "assets/images/orange-dot-pattern.png",
-  "assets/images/span-advisory.jpg", "assets/images/founder-ridwan.webp",
+  "assets/images/span-preview.jpg",
+  "assets/images/super.jpg",
+  "assets/images/metricflow.jpg",
+  "assets/images/medsimplify.svg",
+  "assets/images/founder-ridwan.webp",
   "assets/images/founder-mubarak.webp", "assets/images/founder-uthman.webp",
   "assets/vendor/gsap/gsap.min.js", "assets/vendor/gsap/ScrollTrigger.min.js"
 ];

@@ -116,34 +116,6 @@ function syncCurrentLink() {
 window.addEventListener("hashchange", syncCurrentLink);
 syncCurrentLink();
 
-const projectList = document.querySelector(".project-list");
-const projects = projectList.querySelectorAll(".project");
-
-if (projects.length > 1) {
-  let current = 0;
-  const controls = document.createElement("div");
-  controls.className = "project-controls";
-
-  function showProject(index) {
-    current = (index + projects.length) % projects.length;
-    projects.forEach((project, i) => {
-      project.hidden = i !== current;
-    });
-  }
-
-  for (const [label, step] of [["Previous project", -1], ["Next project", 1]]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "button";
-    button.textContent = label;
-    button.addEventListener("click", () => showProject(current + step));
-    controls.append(button);
-  }
-
-  showProject(0);
-  projectList.after(controls);
-}
-
 const inquiry = document.querySelector(".inquiry");
 const inquiryStatus = document.querySelector("#inquiry-status");
 const projectMessage = inquiry.elements.namedItem("project");
