@@ -38,7 +38,22 @@
   .end a{color:#fff;font-weight:bold;gap:8px;min-height:36px}.end span{color:#86a2ff;font-size:19px}
   .end a:is(:hover,:focus-visible){color:#8daaff}
   @media(max-width:940px){.cols{grid-template-columns:1fr 1fr;gap:28px 40px}}
-  @media(max-width:580px){.cols{grid-template-columns:1fr;gap:24px;padding:32px 0}.cols,.end{text-align:center}.brand p,nav a{margin-inline:auto}.social{justify-content:center;margin:0}.end{flex-direction:column;font-size:12px}nav a{min-height:36px}.social>*{width:44px;height:44px}}
+  @media(max-width:580px){
+  .inner{width:calc(100% - clamp(32px,9vw,52px))}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(14px,4vw,24px);align-items:start;text-align:left;padding:32px 0 24px}
+  .cols>*{min-width:0}
+  .cols h2{font-size:clamp(14px,3.75vw,16px);line-height:1.35;margin-bottom:10px}
+  .cols p,.cols nav a{font-size:clamp(12px,3.3vw,14px);line-height:1.45}
+  .logo img{width:min(105px,100%)}
+  .brand p{margin:10px 0}
+  .social{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:168px;margin:0}
+  .social>*{width:100%;height:38px;justify-items:start}
+  .social svg{width:18px;height:18px}
+  .cols nav a{min-height:32px;padding:4px 0;max-width:100%}
+  .cta{font-size:12px;gap:5px;padding:9px 12px;min-height:38px;margin-top:13px;max-width:100%;justify-content:center}
+  .end{font-size:11px;gap:10px;padding:14px 0;line-height:1.45}
+  .end a{flex-shrink:0;gap:4px;min-height:40px}
+  }
   @media(prefers-reduced-motion:reduce){a{transition:none!important;transform:none!important}}
   </style>
   <div class="base"><div class="inner"><div class="cols">
