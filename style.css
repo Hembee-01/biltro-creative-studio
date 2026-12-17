@@ -1454,8 +1454,8 @@ html:has(.founder-profile[open]) { overflow: hidden; }
 .founder-profile h3 + p { margin-bottom: 14px; color: white; }
 .founder-profile .founder-links:not(:empty) { margin-top: 10px; }
 
-/* Footer */
-.site-footer {
+/* Fallback when the footer component is unavailable. */
+.site-footer:not(.bf-ready) {
   background: var(--color-navy);
   color: var(--color-text);
   box-shadow: inset 0 1px var(--color-line);

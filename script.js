@@ -116,17 +116,6 @@ function syncCurrentLink() {
 window.addEventListener("hashchange", syncCurrentLink);
 syncCurrentLink();
 
-document.querySelector("#copyright-year").textContent = new Date().getFullYear();
-
-document.querySelector(".back-to-top").addEventListener("click", (event) => {
-  event.preventDefault();
-  history.replaceState(null, "", "#home");
-  syncCurrentLink();
-  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
-  document.querySelector(".brand").focus({ preventScroll: true });
-});
-
-
 // Add verified https URLs here. Empty entries are omitted from cards and profiles.
 const founderLinks = {
   ridwan: { LinkedIn: "", Instagram: "", Behance: "", GitHub: "", Portfolio: "" },

@@ -62,9 +62,6 @@ if (window.gsap && window.ScrollTrigger) {
       opacity: 0, y: 24, duration: 0.76, ease: "power4.out"
     });
 
-    sequence(".footer-columns")
-      .from(".footer-columns > *", { opacity: 0, y: 7, duration: 0.42, stagger: 0.06 });
-
     function revealFocus(event) {
       for (const [element, timeline] of sequences) {
         if (element.contains(event.target)) timeline.progress(1);
