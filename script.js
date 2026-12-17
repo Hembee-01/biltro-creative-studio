@@ -116,20 +116,6 @@ function syncCurrentLink() {
 window.addEventListener("hashchange", syncCurrentLink);
 syncCurrentLink();
 
-const inquiry = document.querySelector(".inquiry");
-const inquiryStatus = document.querySelector("#inquiry-status");
-const projectMessage = inquiry.elements.namedItem("project");
-
-projectMessage.addEventListener("input", () => {
-  const blank = projectMessage.value.length > 0 && !projectMessage.value.trim();
-  projectMessage.setCustomValidity(blank ? "Please describe your project." : "");
-});
-
-inquiry.addEventListener("submit", (event) => {
-  event.preventDefault();
-  inquiryStatus.textContent = "Message not sent. Online inquiries are unavailable.";
-});
-
 document.querySelector("#copyright-year").textContent = new Date().getFullYear();
 
 document.querySelector(".back-to-top").addEventListener("click", (event) => {

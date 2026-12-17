@@ -4,6 +4,7 @@ import { dirname } from "node:path";
 
 const files = [
   "style.css", "script.js", "motion.js", "projects.js",
+  "assets/contact/contact.js",
   "assets/services/services.js", "assets/services/services.png",
   "assets/fonts/Montserrat-LICENSE.txt",
   "assets/fonts/montserrat-latin-wght-normal.woff2",
@@ -29,6 +30,7 @@ if (base.protocol !== "https:" || base.username || base.password || base.search 
 if (!base.pathname.endsWith("/")) base.pathname += "/";
 const page = base.href.replaceAll("&", "&amp;");
 const html = readFileSync("index.html", "utf8")
+  .replace('<biltro-contact id="contact" demo>', '<biltro-contact id="contact">')
   .replace("</title>", () => `</title>
     <link rel="canonical" href="${page}">
     <meta property="og:url" content="${page}">

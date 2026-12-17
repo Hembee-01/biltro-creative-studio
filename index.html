@@ -26,6 +26,7 @@
     <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
     <script src="projects.js" defer></script>
     <script src="assets/services/services.js" defer></script>
+    <script src="assets/contact/contact.js" defer></script>
     <script src="motion.js" defer></script>
   </head>
   <body id="home">
@@ -274,45 +275,7 @@
         </dialog>
       </section>
 
-      <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-panel">
-          <h2 id="contact-title">Let’s create</h2>
-          <div class="contact-layout">
-            <div class="contact-details">
-              <div>
-                <h3>Contacts</h3>
-                <p>Studio email coming soon</p>
-              </div>
-              <div>
-                <h3>Socials</h3>
-                <p>Social links coming soon</p>
-              </div>
-            </div>
-            <div>
-              <h3 id="inquiry-title">Have an idea?</h3>
-              <p>Tell us what you're building and where you need help.</p>
-              <!-- Keep native submission offline even without JavaScript. -->
-              <form class="inquiry" method="dialog" aria-labelledby="inquiry-title"
-                    aria-describedby="inquiry-status">
-                <p id="inquiry-status" role="status">Sending is unavailable. All fields are required.</p>
-                <label>
-                  <input name="name" autocomplete="name" required pattern=".*\S.*" placeholder=" ">
-                  <span>Name</span>
-                </label>
-                <label>
-                  <input name="email" type="email" autocomplete="email" required placeholder=" ">
-                  <span>Email</span>
-                </label>
-                <label>
-                  <textarea name="project" rows="4" required placeholder=" "></textarea>
-                  <span>Tell us about your project</span>
-                </label>
-                <button type="submit" class="button" aria-describedby="inquiry-status">Send</button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
+      <biltro-contact id="contact" demo></biltro-contact>
     </main>
 
     <footer class="site-footer">

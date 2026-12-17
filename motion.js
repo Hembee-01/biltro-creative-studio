@@ -62,15 +62,6 @@ if (window.gsap && window.ScrollTrigger) {
       opacity: 0, y: 24, duration: 0.76, ease: "power4.out"
     });
 
-    sequence(".contact-panel")
-      .from(".contact-panel", { opacity: 0, y: 18, duration: 0.68 })
-      .from(".contact h2", rise, 0.1)
-      .from(".contact-details > div", { ...rise, stagger: 0.07 }, 0.18);
-
-    sequence(".contact-layout > :last-child")
-      .from("#inquiry-title, #inquiry-title + p, #inquiry-status", { ...rise, stagger: 0.04 })
-      .from(".inquiry label, .inquiry button", { ...rise, y: 10, stagger: 0.06 }, 0.14);
-
     sequence(".footer-columns")
       .from(".footer-columns > *", { opacity: 0, y: 7, duration: 0.42, stagger: 0.06 });
 
