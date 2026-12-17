@@ -216,33 +216,62 @@
       </div>
 
       <section class="founders" id="founders" aria-labelledby="founders-title">
-        <div class="container founders-layout">
-          <div class="founders-intro">
-            <h2 id="founders-title">Meet our <em>founders</em></h2>
-            <p>The creative minds behind Biltro Creative Studio.</p>
-            <button type="button" disabled aria-label="Founder navigation unavailable">
-              <svg width="28" height="16" viewBox="0 0 28 16" fill="none"
-                   stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M1 8h25m-6-6 6 6-6 6"/>
-              </svg>
-            </button>
-          </div>
-          <article class="founder founder-ridwan" aria-labelledby="ridwan-name">
-            <img src="assets/images/founder-ridwan.webp" alt="" loading="lazy" width="1122" height="1402">
-            <h3 id="ridwan-name">Aliyu Ridwan Magaji</h3>
-            <p>Branding Specialist</p>
+        <div class="founders-intro">
+          <small>OUR FOUNDERS</small>
+          <h2 id="founders-title">Meet the minds <span>behind Biltro.</span></h2>
+          <p>Different strengths, a shared vision and a passion for building meaningful digital products.</p>
+        </div>
+        <div class="founders-layout">
+          <article class="founder" data-founder="ridwan">
+            <div class="portrait">
+              <img src="assets/images/founder-ridwan.webp" alt="" loading="lazy" width="1122" height="1402">
+            </div>
+            <div class="founder-caption">
+              <h3><button type="button" aria-haspopup="dialog">Aliyu Ridwan Magaji</button></h3>
+              <p>Branding Specialist</p>
+              <div class="founder-links"></div>
+            </div>
+            <template>
+              <p>A branding specialist who translates ideas into distinctive visual identities, helping businesses communicate their personality and connect with their audience.</p>
+              <h4>Areas of expertise</h4>
+              <p>Brand strategy, visual identity and logo design</p>
+            </template>
           </article>
-          <article class="founder founder-mubarak" aria-labelledby="mubarak-name">
-            <img src="assets/images/founder-mubarak.webp" alt="" loading="lazy" width="1121" height="1403">
-            <h3 id="mubarak-name">Olayiwola Mubarak Bayonle</h3>
-            <p>Product Designer &amp; Frontend Developer</p>
+          <article class="founder" data-founder="mubarak">
+            <div class="portrait">
+              <img src="assets/images/founder-mubarak.webp" alt="" loading="lazy" width="1121" height="1403">
+            </div>
+            <div class="founder-caption">
+              <h3><button type="button" aria-haspopup="dialog">Olayiwola Mubarak Bayonle</button></h3>
+              <p>Product Designer &amp; Frontend Developer</p>
+              <div class="founder-links"></div>
+            </div>
+            <template>
+              <p>A product designer and frontend developer who combines user-centred design with development to create intuitive, accessible and visually engaging digital experiences.</p>
+              <h4>Areas of expertise</h4>
+              <p>UI/UX design, frontend development and accessibility</p>
+            </template>
           </article>
-          <article class="founder founder-uthman" aria-labelledby="uthman-name">
-            <img src="assets/images/founder-uthman.webp" alt="" loading="lazy" width="941" height="1672">
-            <h3 id="uthman-name">Uthman Abdurrahman</h3>
-            <p>Full-Stack Developer</p>
+          <article class="founder" data-founder="uthman">
+            <div class="portrait">
+              <img src="assets/images/founder-uthman.png" alt="" loading="lazy" width="1312" height="1199">
+            </div>
+            <div class="founder-caption">
+              <h3><button type="button" aria-haspopup="dialog">Uthman Abdurrahman</button></h3>
+              <p>Full-Stack Developer</p>
+              <div class="founder-links"></div>
+            </div>
+            <template>
+              <p>A full-stack developer who brings digital ideas to life through functional web and mobile applications, connecting user interfaces with reliable backend systems.</p>
+              <h4>Areas of expertise</h4>
+              <p>Web and mobile development, backend systems and APIs</p>
+            </template>
           </article>
         </div>
+        <dialog aria-labelledby="profile-title" class="founder-profile">
+          <button type="button" autofocus aria-label="Close profile">&times;</button>
+          <div class="profile-content"></div>
+        </dialog>
       </section>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">

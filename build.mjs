@@ -17,7 +17,7 @@ const files = [
   "assets/images/metricflow.jpg",
   "assets/images/medsimplify.svg",
   "assets/images/founder-ridwan.webp",
-  "assets/images/founder-mubarak.webp", "assets/images/founder-uthman.webp",
+  "assets/images/founder-mubarak.webp", "assets/images/founder-uthman.png",
   "assets/vendor/gsap/gsap.min.js", "assets/vendor/gsap/ScrollTrigger.min.js"
 ];
 

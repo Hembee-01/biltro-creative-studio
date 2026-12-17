@@ -140,3 +140,78 @@ document.querySelector(".back-to-top").addEventListener("click", (event) => {
   document.querySelector(".brand").focus({ preventScroll: true });
 });
 
+
+// Add verified https URLs here. Empty entries are omitted from cards and profiles.
+const founderLinks = {
+  ridwan: { LinkedIn: "", Instagram: "", Behance: "", GitHub: "", Portfolio: "" },
+  mubarak: { LinkedIn: "", Instagram: "", Behance: "", GitHub: "", Portfolio: "" },
+  uthman: { LinkedIn: "", Instagram: "", Behance: "", GitHub: "", Portfolio: "" }
+};
+
+function setupFounders() {
+  const icons = {
+    LinkedIn: '<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/>',
+    Instagram: '<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.1"/>',
+    Behance: '<path d="M2 6h6a3 3 0 0 1 0 6H2m6 0a3 3 0 0 1 0 6H2V6m13 1h5m-6 7h8a4 4 0 1 0-1 3"/>',
+    GitHub: '<path d="M9 22v-3c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.5-.7-2 4-.5 6-2 6-6 0-1.4-.5-2.6-1.5-3.5.3-1 .3-2.2 0-3.5-1.6 0-3 .8-4 1.5a13 13 0 0 0-6 0C7.8 3.8 6.5 3 5 3c-.4 1.3-.4 2.5 0 3.5A5 5 0 0 0 3.5 10c0 4 2 5.5 6 6-.5.5-.5 1-.5 2v1"/>',
+    Portfolio: '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>'
+  };
+  const dialog = document.querySelector(".founder-profile");
+  const content = dialog.querySelector(".profile-content");
+  const frames = [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "scale(1)" }];
+  let opener;
+  let closing = false;
+
+  document.querySelectorAll(".founder").forEach(card => {
+    const id = card.dataset.founder;
+    const button = card.querySelector("button");
+    const links = card.querySelector(".founder-links");
+    for (const [platform, address] of Object.entries(founderLinks[id])) {
+      if (!URL.canParse(address) || new URL(address).protocol !== "https:") continue;
+      const link = document.createElement("a");
+      link.href = address;
+      link.setAttribute("aria-label", button.textContent + " on " + platform);
+      link.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[platform] + '</svg>';
+      links.append(link);
+    }
+
+    button.addEventListener("click", () => {
+      opener = button;
+      const title = document.createElement("h3");
+      title.id = "profile-title";
+      title.textContent = button.textContent;
+      content.dataset.founder = id;
+      content.replaceChildren(card.querySelector(".portrait").cloneNode(true), title,
+        card.querySelector("p").cloneNode(true), card.querySelector("template").content.cloneNode(true),
+        links.cloneNode(true));
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      if (!reducedMotion.matches) dialog.animate(frames, { duration: 210, easing: "ease-out" });
+    });
+  });
+
+  async function closeProfile() {
+    if (closing) return;
+    closing = true;
+    if (!reducedMotion.matches) {
+      await dialog.animate(frames, { duration: 170, direction: "reverse", easing: "ease-in" }).finished;
+    }
+    dialog.close();
+    opener.focus({ preventScroll: true });
+    closing = false;
+  }
+
+  dialog.querySelector("button").addEventListener("click", closeProfile);
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeProfile();
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) closeProfile();
+  });
+}
+
+setupFounders();
