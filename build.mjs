@@ -4,6 +4,7 @@ import { dirname } from "node:path";
 
 const files = [
   "style.css", "script.js", "motion.js", "projects.js",
+  "assets/services/services.js", "assets/services/services.png",
   "assets/fonts/Montserrat-LICENSE.txt",
   "assets/fonts/montserrat-latin-wght-normal.woff2",
   "assets/fonts/montserrat-latin-wght-italic.woff2",
