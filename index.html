@@ -27,6 +27,10 @@
     <script src="script.js" defer></script>
     <script src="assets/vendor/gsap/gsap.min.js" defer></script>
     <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="projects.js" defer></script>
+    <script src="assets/services/services.js" defer></script>
+    <script src="assets/contact/contact.js" defer></script>
+    <script src="biltro-footer.js" defer></script>
     <script src="motion.js" defer></script>
   </head>
   <body id="home">
@@ -49,7 +53,7 @@
             <a href="#home" aria-current="location">Home</a>
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
-            <a href="#process">Services</a>
+            <a href="#services">Services</a>
           </div>
           <a class="button" href="#contact">Contact Us</a>
         </div>
@@ -80,121 +84,202 @@
               <a class="hero-projects" href="#projects">View Projects</a>
             </div>
           </div>
-          <img class="hero-art" src="assets/images/hero-collage.png"
-               srcset="assets/images/hero-collage-720.webp 720w, assets/images/hero-collage.webp 1377w"
-               sizes="(max-width: 640px) 79.2vw, (max-width: 768px) 53vw, min(49vw, clamp(432px, 43.2vw, 720px))"
-               width="1377" height="1142" fetchpriority="high"
-               alt="Blue-toned collage of four people collaborating around laptops">
+          <div class="hero-visual">
+            <img src="assets/images/hero-creator-1024.webp"
+                 srcset="assets/images/hero-creator-480.webp 480w, assets/images/hero-creator-1024.webp 1024w"
+                 sizes="(max-width: 640px) min(57.84vw, 249px), clamp(226px, 29.63vw, 486px)"
+                 width="1024" height="1536" fetchpriority="high"
+                 alt="A smiling man in a blue hoodie and glasses holding an open silver laptop">
+            <div class="hero-orbit">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="50" fill="none" stroke="currentColor"
+                        stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <ol aria-label="Biltro creative process">
+                <li>Brainstorm</li>
+                <li>Research</li>
+                <li>Brand</li>
+                <li>Design</li>
+                <li>Build</li>
+              </ol>
+            </div>
+            <label class="orbit-control">
+              <input type="checkbox" aria-label="Pause process animation">
+              <span class="pause-label" aria-hidden="true">Pause animation</span>
+              <span class="resume-label" aria-hidden="true">Resume animation</span>
+            </label>
+          </div>
         </div>
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
-        <div class="container">
+        <div class="about-inner">
           <div class="about-intro">
-            <h2 id="about-title">About</h2>
-            <p>“Biltro brings brand identity, product design, and development together. We brainstorm ideas, research who they could help, and build the ones we want to put into the world. We share the process as we go.”</p>
+            <small>ABOUT BILTRO</small>
+            <h2 id="about-title">One team. <span>One shared vision.</span></h2>
+            <p>We bring branding, product design and development together to build digital products. We share the sketches, decisions and lessons behind each one.</p>
           </div>
-          <ol class="process" id="process" aria-label="Our creative process">
-            <li>Brainstorm</li>
-            <li>Research</li>
-            <li>Brand</li>
-            <li>Design</li>
-            <li>Build</li>
-          </ol>
+          <h3 id="process">How we work</h3>
+          <div class="process">
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We share ideas, sketch possible solutions and choose a problem to explore." data-why="Comparing ideas early helps us decide what’s worth building.">
+              <span class="num">01</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9z M10 21h4 M12 18v-6l-2-2m2 2 2-2"/></svg>
+              <b>Brainstorm</b>
+              <span class="desc">Find a problem worth solving.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We talk to people and watch how they tackle the problem today." data-why="Seeing where they get stuck helps us decide what to fix first.">
+              <span class="num">02</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg>
+              <b>Research</b>
+              <span class="desc">Learn who faces it and why.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We shape the product’s identity through its name, colours, typography and voice." data-why="A consistent identity helps people recognise the product wherever they see it.">
+              <span class="num">03</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l5 8H7z M2 14h8v8H2z M22 18a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>
+              <b>Brand</b>
+              <span class="desc">Give the idea a name and identity.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We map each step, create screens and test a clickable prototype with people." data-why="We can spot confusing steps and simplify them before writing code.">
+              <span class="num">04</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 14l5 5h8l5-5z M12 2v9 M14 13a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M8 19v3h8v-3"/></svg>
+              <b>Design</b>
+              <span class="desc">Shape how it looks and feels.</span>
+            </button>
+            <button type="button" class="card" aria-haspopup="dialog" aria-expanded="false"
+                    data-what="We turn the designs into working software, test it across devices and launch it." data-why="Testing helps us catch problems before launch. Feedback guides what we improve next.">
+              <span class="num">05</span><span class="plus" aria-hidden="true">+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M15 3L9 21"/></svg>
+              <b>Build</b>
+              <span class="desc">Write the code, test and launch.</span>
+            </button>
+          </div>
         </div>
+        <dialog aria-labelledby="stage-title">
+          <article>
+            <header>
+              <span class="stage-count"></span>
+              <button type="button" autofocus aria-label="Close">×</button>
+            </header>
+            <div class="stage-detail" aria-live="polite">
+              <h3 id="stage-title"></h3>
+              <h4>What we do</h4>
+              <p class="stage-what"></p>
+              <h4>Why it matters</h4>
+              <p class="stage-why"></p>
+            </div>
+            <footer>
+              <button type="button" class="stage-back">← Back</button>
+              <button type="button" class="stage-next"></button>
+            </footer>
+          </article>
+        </dialog>
       </section>
 
-      <section class="projects" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title" class="container">Projects</h2>
-        <div class="project-list container" aria-live="polite">
-          <article class="project" aria-labelledby="span-title">
-            <div class="project-visual">
-              <img src="assets/images/span-advisory.jpg" width="640" height="640"
-                   loading="lazy" alt="Span Advisory website mockup on a desktop monitor and phone">
-            </div>
-            <h3 id="span-title">Span Advisory</h3>
-            <p class="project-category">Responsive website concept</p>
-            <p class="project-description">A website for a business advisory firm that helps growing companies plan their next move. Visitors can explore its services, meet the advisors, and book an introductory call from any device.</p>
-            <button class="button" type="button" disabled>
-              View Project
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M1 12h21m-8-8 8 8-8 8"/>
-              </svg>
-            </button>
-          </article>
+      <section class="projects" id="projects" aria-labelledby="projects-title" aria-roledescription="carousel">
+        <div class="projects-inner">
+          <header>
+            <small>OUR PROJECTS</small>
+            <h2 id="projects-title">Ideas we’ve <span>brought to life.</span></h2>
+          </header>
+          <div class="window">
+            <div class="rail"></div>
+          </div>
+          <footer>
+            <div class="dots" role="group" aria-label="Choose a project"></div>
+            <button class="rotation" type="button"></button>
+          </footer>
         </div>
+        <template>
+          <article>
+            <figure><img loading="lazy" draggable="false" alt=""></figure>
+            <div class="info">
+              <div class="tag"></div>
+              <h3></h3>
+              <p></p>
+              <button type="button" class="explore" aria-haspopup="dialog">
+                Explore Project
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+              </button>
+            </div>
+          </article>
+        </template>
+        <dialog aria-labelledby="preview-title">
+          <button type="button" autofocus aria-label="Close project">×</button>
+          <img alt="">
+          <div class="tag"></div>
+          <h3 id="preview-title"></h3>
+          <p></p>
+        </dialog>
       </section>
+
+      <div id="services">
+        <biltro-services></biltro-services>
+      </div>
 
       <section class="founders" id="founders" aria-labelledby="founders-title">
-        <div class="container founders-layout">
-          <div class="founders-intro">
-            <h2 id="founders-title">Meet our <em>founders</em></h2>
-            <p>The creative minds behind Biltro Creative Studio.</p>
-            <button type="button" disabled aria-label="Founder navigation unavailable">
-              <svg width="28" height="16" viewBox="0 0 28 16" fill="none"
-                   stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M1 8h25m-6-6 6 6-6 6"/>
-              </svg>
-            </button>
-          </div>
-          <article class="founder founder-ridwan" aria-labelledby="ridwan-name">
-            <img src="assets/images/founder-ridwan.webp" alt="" loading="lazy" width="1122" height="1402">
-            <h3 id="ridwan-name">Aliyu Ridwan Magaji</h3>
-            <p>Branding Specialist</p>
+        <div class="founders-intro">
+          <small>OUR FOUNDERS</small>
+          <h2 id="founders-title">Meet the minds <span>behind Biltro.</span></h2>
+          <p>Different strengths, a shared vision and a passion for building meaningful digital products.</p>
+        </div>
+        <div class="founders-layout">
+          <article class="founder" data-founder="ridwan">
+            <div class="portrait">
+              <img src="assets/images/founder-ridwan.webp" alt="" loading="lazy" width="1122" height="1402">
+            </div>
+            <div class="founder-caption">
+              <h3><button type="button" aria-haspopup="dialog">Aliyu Ridwan Magaji</button></h3>
+              <p>Branding Specialist</p>
+              <div class="founder-links"></div>
+            </div>
+            <template>
+              <p>A branding specialist who translates ideas into distinctive visual identities, helping businesses communicate their personality and connect with their audience.</p>
+              <h4>Areas of expertise</h4>
+              <p>Brand strategy, visual identity and logo design</p>
+            </template>
           </article>
-          <article class="founder founder-mubarak" aria-labelledby="mubarak-name">
-            <img src="assets/images/founder-mubarak.webp" alt="" loading="lazy" width="1121" height="1403">
-            <h3 id="mubarak-name">Olayiwola Mubarak Bayonle</h3>
-            <p>Product Designer &amp; Frontend Developer</p>
+          <article class="founder" data-founder="mubarak">
+            <div class="portrait">
+              <img src="assets/images/founder-mubarak.webp" alt="" loading="lazy" width="1121" height="1403">
+            </div>
+            <div class="founder-caption">
+              <h3><button type="button" aria-haspopup="dialog">Olayiwola Mubarak Bayonle</button></h3>
+              <p>Product Designer &amp; Frontend Developer</p>
+              <div class="founder-links"></div>
+            </div>
+            <template>
+              <p>A product designer and frontend developer who combines user-centred design with development to create intuitive, accessible and visually engaging digital experiences.</p>
+              <h4>Areas of expertise</h4>
+              <p>UI/UX design, frontend development and accessibility</p>
+            </template>
           </article>
-          <article class="founder founder-uthman" aria-labelledby="uthman-name">
-            <img src="assets/images/founder-uthman.webp" alt="" loading="lazy" width="941" height="1672">
-            <h3 id="uthman-name">Uthman Abdurrahman</h3>
-            <p>Full-Stack Developer</p>
+          <article class="founder" data-founder="uthman">
+            <div class="portrait">
+              <img src="assets/images/founder-uthman.png" alt="" loading="lazy" width="1312" height="1199">
+            </div>
+            <div class="founder-caption">
+              <h3><button type="button" aria-haspopup="dialog">Uthman Abdurrahman</button></h3>
+              <p>Full-Stack Developer</p>
+              <div class="founder-links"></div>
+            </div>
+            <template>
+              <p>A full-stack developer who brings digital ideas to life through functional web and mobile applications, connecting user interfaces with reliable backend systems.</p>
+              <h4>Areas of expertise</h4>
+              <p>Web and mobile development, backend systems and APIs</p>
+            </template>
           </article>
         </div>
+        <dialog aria-labelledby="profile-title" class="founder-profile">
+          <button type="button" autofocus aria-label="Close profile">&times;</button>
+          <div class="profile-content"></div>
+        </dialog>
       </section>
 
-      <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-panel">
-          <h2 id="contact-title">Let’s create</h2>
-          <div class="contact-layout">
-            <div class="contact-details">
-              <div>
-                <h3>Contacts</h3>
-                <p>Studio email coming soon</p>
-              </div>
-              <div>
-                <h3>Socials</h3>
-                <p>Social links coming soon</p>
-              </div>
-            </div>
-            <div>
-              <h3 id="inquiry-title">Have an idea?</h3>
-              <p>Tell us what you're building and where you need help.</p>
-              <!-- Keep native submission offline even without JavaScript. -->
-              <form class="inquiry" method="dialog" aria-labelledby="inquiry-title"
-                    aria-describedby="inquiry-status">
-                <p id="inquiry-status" role="status">Sending is unavailable. All fields are required.</p>
-                <label>
-                  <input name="name" autocomplete="name" required pattern=".*\S.*" placeholder=" ">
-                  <span>Name</span>
-                </label>
-                <label>
-                  <input name="email" type="email" autocomplete="email" required placeholder=" ">
-                  <span>Email</span>
-                </label>
-                <label>
-                  <textarea name="project" rows="4" required placeholder=" "></textarea>
-                  <span>Tell us about your project</span>
-                </label>
-                <button type="submit" class="button" aria-describedby="inquiry-status">Send</button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
+      <biltro-contact id="contact" demo></biltro-contact>
     </main>
 
     <footer class="site-footer">
@@ -210,15 +295,17 @@
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
-            <a href="#process">Services</a>
+            <a href="#services">Services</a>
             <a href="#founders">Founders</a>
           </nav>
           <nav aria-labelledby="footer-services">
-            <h2 id="footer-services">What We Do</h2>
-            <a href="#process">Brand Identity</a>
-            <a href="#process">Product Design</a>
-            <a href="#process">Frontend Development</a>
-            <a href="#process">Full-Stack Development</a>
+            <h2 id="footer-services">Our Services</h2>
+            <a href="#services">Strategy &amp; Research</a>
+            <a href="#services">Brand Identity</a>
+            <a href="#services">UI/UX Design</a>
+            <a href="#services">Web Development</a>
+            <a href="#services">Mobile Apps</a>
+            <a href="#services">Testing &amp; Launch</a>
           </nav>
           <div class="footer-connect">
             <h2>Let's Connect</h2>
